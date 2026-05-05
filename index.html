@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scribe | Handwriting to Text</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tesseract.js CDN -->
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Floating shapes for background aesthetics -->
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        
+        <header>
+            <div class="logo">
+                <i class="ph-duotone ph-pen-nib"></i>
+                <h1>Scribe</h1>
+            </div>
+            <p class="tagline">Transform your handwritten notes into digital text instantly.</p>
+        </header>
+
+        <main>
+            <div class="glass-card input-section">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="upload">
+                        <i class="ph ph-upload-simple"></i> Upload
+                    </button>
+                    <button class="tab-btn" data-tab="pad">
+                        <i class="ph ph-pencil-simple-slash"></i> Writing Pad
+                    </button>
+                </div>
+
+                <!-- Tab Content: Upload -->
+                <div class="tab-content active" id="tab-upload">
+                    <div class="upload-zone" id="drop-zone">
+                        <div class="upload-content">
+                            <i class="ph ph-file-image"></i>
+                            <h3>Drop your image here</h3>
+                            <p>or</p>
+                            <label for="file-input" class="action-btn secondary">Browse Files</label>
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                        </div>
+                        <img id="preview-image" src="" alt="Preview" class="hidden">
+                        <button id="remove-image-btn" class="icon-btn hidden" title="Remove Image">
+                            <i class="ph ph-x"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Writing Pad -->
+                <div class="tab-content" id="tab-pad">
+                    <div class="canvas-wrapper">
+                        <canvas id="drawing-canvas"></canvas>
+                        <div class="canvas-tools">
+                            <button class="tool-btn active" id="tool-pen" title="Pen"><i class="ph ph-pen"></i></button>
+                            <button class="tool-btn" id="tool-eraser" title="Eraser"><i class="ph ph-eraser"></i></button>
+                            <div class="divider"></div>
+                            <button class="tool-btn danger" id="tool-clear" title="Clear All"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="convert-btn" class="action-btn primary" disabled>
+                        <span>Convert to Text</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card output-section">
+                <div class="output-header">
+                    <h2>Result</h2>
+                    <div class="output-actions">
+                        <span id="confidence-score" class="score-badge hidden">
+                            <i class="ph ph-chart-bar"></i> <span>0%</span>
+                        </span>
+                        <button id="copy-btn" class="icon-btn" title="Copy Text" disabled>
+                            <i class="ph ph-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="output-wrapper">
+                    <textarea id="output-text" placeholder="Your extracted text will appear here..." readonly></textarea>
+                    <div id="loader" class="loader hidden">
+                        <div class="spinner"></div>
+                        <p id="status-text">Initializing OCR...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Tesseract.js</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
